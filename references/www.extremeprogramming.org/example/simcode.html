@@ -1,0 +1,229 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+
+<HTML>
+
+<HEAD>
+	<META HTTP-EQUIV="Content-Type" CONTENT="text/html;CHARSET=iso-8859-1">
+<META NAME="VPSiteProject" CONTENT="file:///D|/Web%20Sites/ExtremeProgramming/Project.vpp">
+
+	<META NAME="Author" Content="Don Wells">
+	<TITLE>XP and the Mark IV Coffee Maker</TITLE>
+</HEAD>
+
+<BODY TEXT="black" BGCOLOR="white" LINK="red" ALINK="#CC0000" VLINK="#990000">
+
+<P><SCRIPT LANGUAGE="JavaScript"><!--
+function imageOn (name) {
+	if (document.images) {
+		document[name].src = xpOn.src}}
+function imageOff (name) {
+	if(document.images) {
+		document[name].src = xpOff.src}}
+if (document.images) {
+	xpOff=new Image();
+	xpOff.src="../images/xplinktn.gif"; 
+	xpOn= new Image();
+	xpOn.src="../images/xpontiny.gif";}
+//--></SCRIPT>
+
+<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0" WIDTH="100%" HEIGHT="100%" BGCOLOR="white">
+	<TR>
+		<TD WIDTH="100%" VALIGN="MIDDLE">
+			<CENTER>
+			<P>
+			<TABLE BORDER="0" WIDTH="709">
+				<TR>
+					<TD WIDTH="709">
+						<CENTER>
+						<P>
+						<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0" WIDTH="630" HEIGHT="62">
+							<TR>
+								<TD WIDTH="108" HEIGHT="62"><A HREF="../index.html"><IMG SRC="../images/xplogo.gif" WIDTH="108" HEIGHT="62" ALIGN="BOTTOM" ALT="XP Home" BORDER="0"></A></TD>
+								<TH WIDTH="414" HEIGHT="62">
+									<H2>Start Building the Simulator Class
+								</TH>
+								<TD WIDTH="108" HEIGHT="62">&nbsp;</TD>
+							</TR>
+						</TABLE>
+
+</CENTER>
+					</TD>
+				</TR>
+				<TR>
+					<TH WIDTH="709">
+						<P>
+						<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="10" WIDTH="630">
+							<TR>
+								<TD WIDTH="300" VALIGN="TOP"><IMG SRC="../images/pixel.gif" WIDTH="45" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">As we have just seen with the PIA
+									class we begin to build a class by creating a unit test. In this case we create a unit test for a message that
+									the simulator will send to the GUI. Let's start with the boiler.</TD>
+								<TD WIDTH="300" VALIGN="TOP"><IMG SRC="../images/pixel.gif" WIDTH="45" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">What we want to do here is start
+									up the simulator in its own Thread then change the PIA register. We then wait a fraction of second and then make
+									sure a message was sent to the GUI.</TD>
+							</TR>
+							<TR>
+								<TD VALIGN="TOP" COLSPAN="2">
+<HR ALIGN="CENTER">
+<FONT SIZE="2" FACE="Courier New, Courier">package simulator.r5.unittest;<BR>
+									<BR>
+									import unittest.framework.*;<BR>
+									import simulator.r5.*;<BR>
+									<BR>
+									class TestBoilerOn extends Test implements SimulationInterface<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">{private int messageSent;<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">private Thread simulation;<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">public void setUp()<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">{messageSent = 0;<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">PIA.register = 0x0000;<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">PIA.setInputs(0x003F);<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">startSimulator();}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">public void runTest()<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">{PIA.write(0x1000);<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">pauseOneHalfSecond();<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">should(messageSent == 1, &quot;Got
+									boilerOn &quot; + messageSent + &quot; instead of once&quot;);}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">public void tearDown()<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">{stopSimulator();}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">public void boilerOn()<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">{messageSent++;}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">private void startSimulator()<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">{simulation = new Thread(new Simulator(this));<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">simulation.run();}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">private void pauseOneHalfSecond()<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">{try<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="60" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">{Thread.sleep(500);}<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">catch (Exception exception)<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="60" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">{};}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">private void stopSimulator()<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">{simulation.stop();<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">simulation = null;};} 
+<HR ALIGN="CENTER">
+</FONT></TD>
+							</TR>
+							<TR>
+								<TD WIDTH="300"><IMG SRC="../images/pixel.gif" WIDTH="45" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">With the <A HREF="utframesource.html">test
+									framework</A> we are using we will also need to add this test to the test suite we are building.</TD>
+								<TD WIDTH="300">&nbsp;</TD>
+							</TR>
+							<TR>
+								<TD COLSPAN="2">
+<HR ALIGN="CENTER">
+<FONT SIZE="2" FACE="Courier New, Courier">package simulator.r5.unittest;<BR>
+									<BR>
+									import unittest.framework.*;<BR>
+									<BR>
+									public class SimulatorTests extends TestSuite<BR>
+									{public SimulatorTests()<BR>
+									{tests = new Test[3];<BR>
+									tests[0] = new TestBoilerOn();<BR>
+									tests[1] = new TestReadFromPIA();<BR>
+									tests[2] = new TestWriteToPIA();};} 
+<HR ALIGN="CENTER">
+</FONT></TD>
+							</TR>
+							<TR>
+								<TD WIDTH="300" VALIGN="TOP"><IMG SRC="../images/pixel.gif" WIDTH="45" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">With Java we need to create stubs
+									for all the messages we will send before we can compile.</TD>
+								<TD WIDTH="300" VALIGN="TOP">&nbsp;</TD>
+							</TR>
+							<TR>
+								<TD VALIGN="TOP" COLSPAN="2">
+<HR ALIGN="CENTER">
+<FONT SIZE="2" FACE="Courier New, Courier">package simulator.r5;<BR>
+									<BR>
+									public class Simulator implements Runnable <BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">{public Simulator (SimulationInterface
+									aGUI)<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">{}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">public void run()<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">{};}<BR>
+									<BR>
+									public interface SimulationInterface<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">{public void boilerOn();} 
+<HR ALIGN="CENTER">
+</FONT></TD>
+							</TR>
+							<TR>
+								<TD WIDTH="300" VALIGN="TOP"><IMG SRC="../images/pixel.gif" WIDTH="45" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">Now let's compile and run this new
+									unit test to make sure that if fails. It fails as expected so we can now create some code to replace the stubs
+									we just created.</TD>
+								<TD WIDTH="300"><APPLET CODE="unittest.framework.TestGUI.class" WIDTH="300" HEIGHT="120" ALIGN="BOTTOM">
+									<PARAM NAME="TestSuite" VALUE="simulator.r5.unittest.SimulatorTests">
+									</APPLET>
+								</TD>
+							</TR>
+							<TR>
+								<TD COLSPAN="2">
+<HR ALIGN="CENTER">
+<FONT SIZE="2" FACE="Courier New, Courier">package simulator.r6;<BR>
+									<BR>
+									public class Simulator extends Thread <BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">{SimulationInterface gui;<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">public Simulator (SimulationInterface
+									aGUI)<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">{super();<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">gui = aGUI;}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">public void run()<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">{for (int each = 0; each &lt; 50;
+									each++)<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="60" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">{if ((PIA.register &amp; 0x1000)
+									&gt; 0) gui.boilerOn();<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="60" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">try<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="80" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">{sleep(100);}<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="60" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">catch (InterruptedException exception)<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="80" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">{};};};} 
+<HR ALIGN="CENTER">
+</FONT></TD>
+							</TR>
+							<TR>
+								<TD WIDTH="300" VALIGN="TOP"><IMG SRC="../images/pixel.gif" WIDTH="45" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">Now we can run the unit tests again
+									to see if we have the required functionality. The test still fails. Why? Let's read what the test says, we got
+									more than one message. We forgot to make sure the message gets sent only the first time the register is changed.
+									<A HREF="simcode2.html" onMouseOver="imageOn('next')" onMouseOut="imageOff('next')"><IMG SRC="../images/xplinktn.gif"
+									WIDTH="25" HEIGHT="12" ALIGN="BOTTOM" ALT="Spike Solution" BORDER="0" HSPACE="2" NAME="next"></A></TD>
+								<TD WIDTH="300"><APPLET CODE="unittest.framework.TestGUI.class" WIDTH="300" HEIGHT="120" ALIGN="BOTTOM">
+									<PARAM NAME="TestSuite" VALUE="simulator.r6.unittest.SimulatorTests">
+									</APPLET>
+								</TD>
+							</TR>
+						</TABLE>
+
+					</TH>
+				</TR>
+				<TR>
+					<TD WIDTH="709">
+						<P ALIGN="CENTER"><A HREF="../index.html">ExtremeProgramming.org home</A> | <A HREF="spike.html">A Spike Solution</A>
+						| <A HREF="simcode2.html" onMouseOver="imageOn('next')" onMouseOut="imageOff('next')">Fix the Bug</A> | <script language="javascript"><!--
+  var text = "Email the webmaster";
+  var email = "question";
+  var emailDomain = "extremeprogramming";
+  var emailExten = "org";
+  document.write("<a href=" + "mail" + "to:" + email + "@" + emailDomain + "." + emailExten + ">" + text + "</a>");
+  //--></script></TD>
+				</TR>
+				<TR>
+					<TD WIDTH="709">
+						<P ALIGN="CENTER"><FONT SIZE="1">Copyright 1999 by Don Wells.</FONT>
+					</TD>
+				</TR>
+			</TABLE>
+
+</CENTER>
+		</TD>
+	</TR>
+</TABLE>
+
+
+</BODY>
+
+</HTML>

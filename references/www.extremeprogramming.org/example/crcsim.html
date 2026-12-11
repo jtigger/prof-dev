@@ -1,0 +1,164 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+
+<HTML>
+
+<HEAD>
+	<META HTTP-EQUIV="Content-Type" CONTENT="text/html;CHARSET=iso-8859-1">
+<META NAME="VPSiteProject" CONTENT="file:///D|/Web%20Sites/ExtremeProgramming/Project.vpp">
+
+	<META NAME="Author" Content="Don Wells">
+	<TITLE>XP and the Mark IV Coffee Maker</TITLE>
+</HEAD>
+
+<BODY TEXT="black" BGCOLOR="white" LINK="red" ALINK="#CC0000" VLINK="#990000">
+
+<P><SCRIPT LANGUAGE="JavaScript"><!--
+function imageOn (name) {
+	if (document.images) {
+		document[name].src = xpOn.src}}
+function imageOff (name) {
+	if(document.images) {
+		document[name].src = xpOff.src}}
+if (document.images) {
+	xpOff=new Image();
+	xpOff.src="../images/xplinktn.gif"; 
+	xpOn= new Image();
+	xpOn.src="../images/xpontiny.gif";}
+//--></SCRIPT>
+
+<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0" WIDTH="100%" HEIGHT="100%" BGCOLOR="white">
+	<TR>
+		<TD WIDTH="100%" VALIGN="MIDDLE">
+			<CENTER>
+			<P>
+			<TABLE BORDER="0" WIDTH="709">
+				<TR>
+					<TD WIDTH="709">
+						<CENTER>
+						<P>
+						<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0" WIDTH="630" HEIGHT="62">
+							<TR>
+								<TD WIDTH="108" HEIGHT="62"><A HREF="../index.html"><IMG SRC="../images/xplogo.gif" WIDTH="108" HEIGHT="62" ALIGN="BOTTOM" ALT="XP Home" BORDER="0"></A></TD>
+								<TH WIDTH="414" HEIGHT="62">
+									<H2>Design a Simulator for <BR>
+									the Coffee Maker
+								</TH>
+								<TD WIDTH="108" HEIGHT="62">&nbsp;</TD>
+							</TR>
+						</TABLE>
+
+</CENTER>
+					</TD>
+				</TR>
+				<TR>
+					<TH WIDTH="709">
+						<P>
+						<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="10" WIDTH="630">
+							<TR>
+								<TD WIDTH="300"><IMG SRC="../images/pixel.gif" WIDTH="45" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">Design is accomplished in three
+									ways on an Extreme Programming (XP) project. There are <A HREF="../rules/crccards.html">CRC cards</A>, <A HREF="../rules/refactor.html">refactoring</A>,
+									and <A HREF="../rules/pair.html">pair programming</A>. CRC cards can be considered a strategic level of design,
+									pair programming is at the tactical level and refactoring serves both.<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="45" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">For this problem I would feel better
+									with the team working together. So let's get out the cards!</TD>
+								<TD WIDTH="300">&nbsp;</TD>
+							</TR>
+							<TR>
+								<TD WIDTH="300" VALIGN="TOP"><IMG SRC="../images/pixel.gif" WIDTH="45" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">Let's start out with our hardware's
+									interface. We know we have a programmable interface adapter (PIA). We can set out a card to represent one object
+									that will be our interface to the PIA.</TD>
+								<TD WIDTH="300" VALIGN="MIDDLE"><IMG SRC="images/crcsim1.gif" WIDTH="296" HEIGHT="60" ALIGN="BOTTOM" ALT="PIA card" BORDER="0"></TD>
+							</TR>
+							<TR>
+								<TD WIDTH="300" VALIGN="TOP"><IMG SRC="../images/pixel.gif" WIDTH="45" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">Now let's add our coffee maker code
+									as if it were a single object. It may or may not be, but right now we are designing the simulator. Let's put it
+									right next to the PIA because it will interface with it.</TD>
+								<TD WIDTH="300" VALIGN="MIDDLE"><IMG SRC="images/crcsim2.gif" WIDTH="296" HEIGHT="60" ALIGN="BOTTOM" ALT="PIA and Coffee Maker cards" BORDER="0"></TD>
+							</TR>
+							<TR>
+								<TD WIDTH="300" VALIGN="TOP"><IMG SRC="../images/pixel.gif" WIDTH="45" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">Next we need to add the simulation
+									object. This will be the object that loops simulating time and makes the PIA react as if it was being powered by
+									real hardware. I am thinking that the simulation will hold onto the coffee maker code. I put the card slightly
+									under the coffee maker code. The simulation will signal the coffee maker when ever the PIA has changed. The coffee
+									maker can then react to the change.</TD>
+								<TD WIDTH="300" VALIGN="MIDDLE"><IMG SRC="images/crcsim3.gif" WIDTH="296" HEIGHT="60" ALIGN="BOTTOM" ALT="Add the simulation now" BORDER="0"></TD>
+							</TR>
+							<TR>
+								<TD WIDTH="300" VALIGN="TOP"><IMG SRC="../images/pixel.gif" WIDTH="45" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">The GUI will complete our design.
+									It interacts with the simulation showing the state of our coffee maker and accepting user input like the brew button.
+									But the team is not sure about this design. The simulation interacts with the PIA and needs to know the internals
+									of the coffee maker code, which also interacts with the PIA. Wouldn't it be better if the PIA itself was the simulation?
+									This cuts down on several interfaces.</TD>
+								<TD WIDTH="300" VALIGN="MIDDLE"><IMG SRC="images/crcsim4.gif" WIDTH="296" HEIGHT="60" ALIGN="BOTTOM" ALT="Then add the GUI" BORDER="0"></TD>
+							</TR>
+							<TR>
+								<TD WIDTH="300" VALIGN="TOP"><IMG SRC="../images/pixel.gif" WIDTH="45" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">Let's just start over. A good thing
+									about designing with CRC cards is that we can sweep the desk clean as many times as we want and we have not wasted
+									large amounts of time on creating diagrams for each alternative design. <BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="45" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">We are back to just the PIA. This
+									is the one thing we must have.</TD>
+								<TD WIDTH="300" VALIGN="MIDDLE"><IMG SRC="images/crcsim5.gif" WIDTH="296" HEIGHT="60" ALIGN="BOTTOM" ALT="No Good, start over" BORDER="0"></TD>
+							</TR>
+							<TR>
+								<TD WIDTH="300" VALIGN="TOP"><IMG SRC="../images/pixel.gif" WIDTH="45" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">To this we add the coffee maker<BR>
+									object(s). This interfaces with the PIA. Now at this point we could just say that the PIA runs the simulation,
+									but after some discussion the team doesn't like that. We want the PIA interface to be simple and generic, a closer
+									representation of the hardware. Adding the simulation portion to it does not achieve that.</TD>
+								<TD WIDTH="300" VALIGN="MIDDLE"><IMG SRC="images/crcsim6.gif" WIDTH="296" HEIGHT="60" ALIGN="BOTTOM" ALT="PIA and Coffee maker again" BORDER="0"></TD>
+							</TR>
+							<TR>
+								<TD WIDTH="300" VALIGN="TOP"><IMG SRC="../images/pixel.gif" WIDTH="45" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">So let's put our simulation object
+									back into play. But instead of the simulation owning the coffee maker, let's say that the simulation only interfaces
+									with the PIA. The simulation has no internal knowledge of how the coffee maker works. We all like this better.
+									It will even be a better simulation.</TD>
+								<TD WIDTH="300" VALIGN="MIDDLE"><IMG SRC="images/crcsim7.gif" WIDTH="296" HEIGHT="60" ALIGN="BOTTOM" ALT="Add the simulator" BORDER="0"></TD>
+							</TR>
+							<TR>
+								<TD WIDTH="300" VALIGN="TOP"><IMG SRC="../images/pixel.gif" WIDTH="45" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">In order to make this work we will
+									have to have separate threads for the coffee maker and the simulation. This adds a level of complexity, but removes
+									about two levels of complexity in the exchange. We are reducing net complexity because we do not have to provide
+									one coffee maker interface for the simulator and some other interface that will run the coffee maker on real hardware.
+									On the other hand Java Threads are just not that complex. And as a bonus we can test the coffee maker exactly as
+									it would run on real hardware. We agree this is better even though it is multithreaded.</TD>
+								<TD WIDTH="300" VALIGN="MIDDLE"><IMG SRC="images/crcsim8.gif" WIDTH="296" HEIGHT="60" ALIGN="BOTTOM" ALT="Make them threaded" BORDER="0"></TD>
+							</TR>
+							<TR>
+								<TD WIDTH="300" VALIGN="TOP"><IMG SRC="../images/pixel.gif" WIDTH="45" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">Last, we add our GUI to interface
+									to the simulation. This seems like a good design to start out with. Remember, we can change our minds when ever
+									things become difficult to implement. We rely on this strength of XP so that we don't have to design out every
+									detail of every class in advance. Now we need think of a system metaphor to fit this design. <A HREF="simmet.html"
+									onMouseOver="imageOn('next')" onMouseOut="imageOff('next')"><IMG SRC="../images/xplinktn.gif" WIDTH="25" HEIGHT="12"
+									ALIGN="BOTTOM" ALT="Spike Solution" BORDER="0" HSPACE="2" NAME="next"></A></TD>
+								<TD WIDTH="300" VALIGN="MIDDLE"><IMG SRC="images/crcsim9.gif" WIDTH="296" HEIGHT="60" ALIGN="BOTTOM" ALT="Add the GUI" BORDER="0"></TD>
+							</TR>
+						</TABLE>
+
+					</TH>
+				</TR>
+				<TR>
+					<TD WIDTH="709">
+						<P ALIGN="CENTER"><A HREF="../index.html">ExtremeProgramming.org home</A> | <A HREF="spike.html">A Spike Solution</A>
+						| <A HREF="simmet.html" onMouseOver="imageOn('next')" onMouseOut="imageOff('next')">System Metaphor</A> | <script language="javascript"><!--
+  var text = "Email the webmaster";
+  var email = "question";
+  var emailDomain = "extremeprogramming";
+  var emailExten = "org";
+  document.write("<a href=" + "mail" + "to:" + email + "@" + emailDomain + "." + emailExten + ">" + text + "</a>");
+  //--></script></TD>
+				</TR>
+				<TR>
+					<TD WIDTH="709">
+						<P ALIGN="CENTER"><FONT SIZE="1">Copyright 1999 by Don Wells.</FONT>
+					</TD>
+				</TR>
+			</TABLE>
+
+</CENTER>
+		</TD>
+	</TR>
+</TABLE>
+
+
+</BODY>
+
+</HTML>

@@ -1,0 +1,197 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+
+<HTML>
+
+<HEAD>
+	<META HTTP-EQUIV="Content-Type" CONTENT="text/html;CHARSET=iso-8859-1">
+<META NAME="VPSiteProject" CONTENT="file:///D|/Web%20Sites/ExtremeProgramming/Project.vpp">
+
+	<META NAME="Author" Content="Don Wells">
+	<TITLE>XP and the Mark IV Coffee Maker</TITLE>
+</HEAD>
+
+<BODY TEXT="black" BGCOLOR="white" LINK="red" ALINK="#CC0000" VLINK="#990000">
+
+<P><SCRIPT LANGUAGE="JavaScript"><!--
+function imageOn (name) {
+	if (document.images) {
+		document[name].src = xpOn.src}}
+function imageOff (name) {
+	if(document.images) {
+		document[name].src = xpOff.src}}
+if (document.images) {
+	xpOff=new Image();
+	xpOff.src="../images/xplinktn.gif"; 
+	xpOn= new Image();
+	xpOn.src="../images/xpontiny.gif";}
+//--></SCRIPT>
+
+<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0" WIDTH="100%" HEIGHT="100%" BGCOLOR="white">
+	<TR>
+		<TD WIDTH="100%" VALIGN="MIDDLE">
+			<CENTER>
+			<P>
+			<TABLE BORDER="0" WIDTH="709">
+				<TR>
+					<TD WIDTH="709">
+						<CENTER>
+						<P>
+						<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0" WIDTH="630" HEIGHT="62">
+							<TR>
+								<TD WIDTH="108" HEIGHT="62"><A HREF="../index.html"><IMG SRC="../images/xplogo.gif" WIDTH="108" HEIGHT="62" ALIGN="BOTTOM" ALT="XP Home" BORDER="0"></A></TD>
+								<TH WIDTH="414" HEIGHT="62">
+									<H2>Test the PIA Class Into Existence
+								</TH>
+								<TD WIDTH="108" HEIGHT="62">&nbsp;</TD>
+							</TR>
+						</TABLE>
+
+</CENTER>
+					</TD>
+				</TR>
+				<TR>
+					<TH WIDTH="709">
+						<P>
+						<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="10" WIDTH="630">
+							<TR>
+								<TD WIDTH="300" VALIGN="TOP"><IMG SRC="../images/pixel.gif" WIDTH="45" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">The first bit of programming we
+									can do is for the PIA class. We know that we need to simulate the hardware and we know what that needs to look
+									like. There will be 3 methods, one for programming the input and output bits, one to read, and one to write to
+									the PIA. So let's create the PIA first.<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="45" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">The way that we create code in Extreme
+									Programming (XP) is to start with a test.</TD>
+								<TD WIDTH="300" VALIGN="TOP">Fortunately we have already <A HREF="utframe.html">created a unit testing framework</A>. So lets create some code
+									for our first test. What we want here is to be able to read the PIA and have any bits programmed to output always
+									be zero. Input bits are unaffected when being read.</TD>
+							</TR>
+							<TR>
+								<TD VALIGN="TOP" COLSPAN="2">
+<HR ALIGN="CENTER">
+<FONT SIZE="2" FACE="Courier New, Courier">package simulator.r1.unittest;<BR>
+									<BR>
+									import unittest.framework.*;<BR>
+									import simulator.r1.*;<BR>
+									<BR>
+									public class TestReadFromPIA extends Test<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">{public void runTest()<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">{PIA.register = 0x0F0F;<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">PIA.setInputs(0x00FF);<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">should(PIA.read() == 0x000F, &quot;Outputs
+									should always be zero&quot;);};} 
+<HR ALIGN="CENTER">
+</FONT></TD>
+							</TR>
+							<TR>
+								<TD WIDTH="300"><IMG SRC="../images/pixel.gif" WIDTH="45" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">To be able to compile and run this
+									test we need to create a stub class for our PIA. We will just create the methods and not bother writing code.</TD>
+								<TD WIDTH="300">&nbsp;</TD>
+							</TR>
+							<TR>
+								<TD COLSPAN="2">
+<HR ALIGN="CENTER">
+<FONT SIZE="2" FACE="Courier New, Courier">package simulator.r1;<BR>
+									<BR>
+									public class PIA <BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">{public static int register;<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">public static int read()<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">{return 0x0000;}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">public static void setInputs(int
+									aShort)<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">{};} 
+<HR ALIGN="CENTER">
+</FONT></TD>
+							</TR>
+							<TR>
+								<TD WIDTH="300"><IMG SRC="../images/pixel.gif" WIDTH="45" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">Next we can create a TestSuite for
+									our first test.</TD>
+								<TD WIDTH="300">&nbsp;</TD>
+							</TR>
+							<TR>
+								<TD COLSPAN="2">
+<HR ALIGN="CENTER">
+<FONT SIZE="2" FACE="Courier New, Courier">package simulator.r1.unittest;<BR>
+									<BR>
+									import unittest.framework.*;<BR>
+									<BR>
+									public class SimulatorTests extends TestSuite<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">{public SimulatorTests()<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">{tests = new Test[1];<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">tests[0] = new TestReadFromPIA();};}
+									
+<HR ALIGN="CENTER">
+</FONT></TD>
+							</TR>
+							<TR>
+								<TD WIDTH="300" VALIGN="TOP"><IMG SRC="../images/pixel.gif" WIDTH="45" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">Now we can run this test. It fails
+									of course. But we like to run it to make sure. Occasionally the test will pass, which means that our code already
+									does what we need or our test doesn't test what we need. Lets go back to the PIA class and write some code to make
+									the test work. We add some code and get the following.</TD>
+								<TD WIDTH="300" VALIGN="TOP"><APPLET CODE="unittest.framework.TestGUI.class" WIDTH="300" HEIGHT="100" ALIGN="BOTTOM">
+									<PARAM NAME="TestSuite" VALUE="simulator.r1.unittest.SimulatorTests">
+									</APPLET>
+								</TD>
+							</TR>
+							<TR>
+								<TD VALIGN="TOP" COLSPAN="2">
+<HR ALIGN="CENTER">
+<FONT SIZE="2" FACE="Courier New, Courier">package simulator.r2;<BR>
+									<BR>
+									class PIA <BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">{public static int register = 0;<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">public static int inputBits = 0;<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">public static int read()<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">{return register &amp; inputBits;}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">public static void setInputs(int
+									aBitMask)<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">{inputBits = aBitMask;};} 
+<HR ALIGN="CENTER">
+</FONT></TD>
+							</TR>
+							<TR>
+								<TD WIDTH="300" VALIGN="TOP"><IMG SRC="../images/pixel.gif" WIDTH="45" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">Let's try the unit test now. It
+									runs as expected. Our code is still nice and simple and clean so we don't need to refactor. So let's add a second
+									test. We need to test <A HREF="piacode2.html" onMouseOver="imageOn('next')" onMouseOut="imageOff('next')">writing
+									to the PIA.<IMG SRC="../images/xplinktn.gif" WIDTH="25" HEIGHT="12" ALIGN="BOTTOM" ALT="Spike Solution" BORDER="0"
+									HSPACE="2" NAME="next"></A></TD>
+								<TD WIDTH="300" VALIGN="TOP"><APPLET CODE="unittest.framework.TestGUI.class" WIDTH="300" HEIGHT="100" ALIGN="BOTTOM">
+									<PARAM NAME="TestSuite" VALUE="simulator.r2.unittest.SimulatorTests">
+									</APPLET>
+								</TD>
+							</TR>
+						</TABLE>
+
+					</TH>
+				</TR>
+				<TR>
+					<TD WIDTH="709">
+						<P ALIGN="CENTER"><A HREF="../index.html">ExtremeProgramming.org home</A> | <A HREF="spike.html">Back to Creating
+						a Spike Solution</A> | <A HREF="piacode2.html" onMouseOver="imageOn('next')" onMouseOut="imageOff('next')">Test
+						Writing to the PIA</A> | <script language="javascript"><!--
+  var text = "Email the webmaster";
+  var email = "question";
+  var emailDomain = "extremeprogramming";
+  var emailExten = "org";
+  document.write("<a href=" + "mail" + "to:" + email + "@" + emailDomain + "." + emailExten + ">" + text + "</a>");
+  //--></script>
+					</TD>
+				</TR>
+				<TR>
+					<TD WIDTH="709">
+						<P ALIGN="CENTER"><FONT SIZE="1">Copyright 1999 by Don Wells.</FONT>
+					</TD>
+				</TR>
+			</TABLE>
+
+</CENTER>
+		</TD>
+	</TR>
+</TABLE>
+
+
+</BODY>
+
+</HTML>

@@ -1,0 +1,124 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<html lang="en-us"><head>
+<meta http-equiv="Content-Type" content="text/html;charset=ISO-8859-1">
+<meta name="Author" content="Don Wells"><title>XP Lessons Learned</title>
+
+<meta content="Kent Beck" name="author"><meta content="Testing first makes the code testable." name="description"></head>
+<body style="color: black; background-color: white;" alink="#cc0000" link="red" vlink="#990000">
+<script language="JavaScript"><!--
+function imageOn (name) {
+if (document.images) {
+document[name].src = xpOn.src}}
+function imageOff (name) {
+if(document.images) {
+document[name].src = xpOff.src}}
+function learnedOn () {
+if (document.images) {
+document.learn.src = learnOn.src}}
+function learnedOff () {
+if(document.images) {
+document.learn.src = learnOff.src}}
+if (document.images) {
+xpOff=new Image();
+xpOff.src="../images/xplinksm.gif"; xpOn= new Image();
+xpOn.src="../images/xplinkon.gif";
+learnOff= new Image();
+learnOff.src="../images/lessonsl.gif"; learnOn= new Image();
+learnOn.src="../images/lessonon.gif";}
+//--></script>
+<table bgcolor="white" border="0" cellpadding="0" cellspacing="0" height="100%" width="100%">
+<tbody>
+<tr>
+<td width="100%">
+<center>
+<table border="0" cellpadding="0" cellspacing="0" width="630">
+<tbody>
+<tr>
+<td width="630">
+<center>
+<table border="0" cellpadding="0" cellspacing="0" height="62" width="630">
+<tbody>
+<tr>
+<td height="62" width="108"><a href="http://www.extremeprogramming.org"> <img style="border: 0px solid ; width: 108px; height: 62px;" src="../images/xplogo.gif" alt="XP Home"></a></td>
+<th height="62" width="414">
+<h2>Testing First Makes the Code Testable </h2>
+</th>
+<td height="62" width="108">
+<p align="center"><a href="../lessons.html" onmouseover="learnedOn();imageOn('next')" onmouseout="learnedOff();imageOff('next')"> <img src="../images/lessonsl.gif" alt="Lessons Learned" name="learn" align="bottom" border="0" height="61" width="99"></a> </p>
+</td>
+</tr>
+</tbody>
+</table>
+</center>
+</td>
+</tr>
+<tr>
+<th width="630">
+<table style="width: 630px;" border="0" cellpadding="0" cellspacing="10">
+<tbody>
+<tr>
+<td style="width: 300px; vertical-align: top; text-align: justify;"><img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">Massimo
+Arnoldi and I were working on booking payments for a life insurance
+policy. The requirements and the code were difficult to grasp because
+of all the special cases- what if they pay too much, what if they pay
+late, what if they pay for two months at once, etc.<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">We
+spent half a day trying to come up with the tests and code for this
+situation, without success. Every time we got one test working, we
+discovered the need for three others.<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">Cheese
+and oregano pizza and a couple of espressos later, we decided to solve
+a simpler problem. Could we just test and code the part that decided
+whether booking a payment was possible at all? Sure- if the amount
+matched, we could book. Otherwise we had to ask for human intervention.
+We made a couple of tests and an object that passed them. Elapsed time,
+15 minutes.<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">Next,
+could we correctly book a payment? Given that the first test passed
+correctly, we could assume that the source account had the correct
+balance. Testing and coding was trivial- one test, one object, one
+method, done. Elapsed time, 5 minutes.</td>
+<td style="width: 300px; vertical-align: top; text-align: justify;"> <img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">We wouldn't
+have created two objects if we hadn't been coding test first. The
+second object would have been god awful complicated if we couldn't rely
+on the first test passing. Net result of test-first (once we pulled our
+heads out)- cleaner design, correct behavior, simple tests, and simple
+code.<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">I
+now try to apply this strategy to all of the difficult problems I
+encounter. "What are the pieces, the combination of which I will have
+confidence in assuming that the pieces all work?" I don't always find
+the pieces right away. Sometimes it's months or years. In the meantime
+I have lots of tests for my less-than-optimal design. When insight
+rears its ugly head, I have all the resources I need to retrofit it. <a href="../lessons.html" onmouseover="learnedOn();imageOn('next')" onmouseout="learnedOff();imageOff('next')"> <img style="border: 0px solid ; width: 29px; height: 14px;" src="../images/xplinksm.gif" alt="Lessons Learned" name="next" hspace="3"></a> <br>
+<br>
+<img src="../images/pixel.gif" align="bottom" border="0" height="4" width="163"><img style="border: 0px solid ; width: 123px; height: 18px;" src="images/kentbeck.gif" alt="Kent Beck"></td>
+</tr>
+</tbody>
+</table>
+</th>
+</tr>
+<tr>
+<td width="630">
+<p align="center"><a href="http://www.extremeprogramming.org">ExtremeProgramming.org
+home</a> | <a href="../lessons.html" onmouseover="learnedOn();imageOn('next')" onmouseout="learnedOff();imageOff('next')">XP
+Lessons Learned</a> | <a href="../rules/testfirst.html">Test
+First</a>
+</p>
+</td>
+</tr>
+<tr>
+<td width="630">
+<p align="center"><font size="1">Copyright
+(c) 2000 Kent Beck, All rights reserved. Logos Copyright
+1999 Don Wells all rights reserved.</font> </p>
+</td>
+</tr>
+</tbody>
+</table>
+</center>
+</td>
+</tr>
+</tbody>
+</table>
+</body></html>

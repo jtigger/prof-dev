@@ -1,0 +1,371 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+
+<HTML>
+
+<HEAD>
+	<META HTTP-EQUIV="Content-Type" CONTENT="text/html;CHARSET=iso-8859-1">
+<META NAME="VPSiteProject" CONTENT="file:///D|/Web%20Sites/ExtremeProgramming/Project.vpp">
+
+	<META NAME="Author" Content="Don Wells">
+	<TITLE>XP and the Mark IV Coffee Maker</TITLE>
+</HEAD>
+
+<BODY TEXT="black" BGCOLOR="white" LINK="red" ALINK="#CC0000" VLINK="#990000">
+
+<P><SCRIPT LANGUAGE="JavaScript"><!--
+function imageOn (name) {
+	if (document.images) {
+		document[name].src = xpOn.src}}
+function imageOff (name) {
+	if(document.images) {
+		document[name].src = xpOff.src}}
+if (document.images) {
+	xpOff=new Image();
+	xpOff.src="../images/xplinktn.gif"; 
+	xpOn= new Image();
+	xpOn.src="../images/xpontiny.gif";}
+//--></SCRIPT>
+
+<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0" WIDTH="100%" HEIGHT="100%" BGCOLOR="white">
+	<TR>
+		<TD WIDTH="100%" VALIGN="MIDDLE">
+			<CENTER>
+			<P>
+			<TABLE BORDER="0" WIDTH="709">
+				<TR>
+					<TD WIDTH="709">
+						<CENTER>
+						<P>
+						<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0" WIDTH="630" HEIGHT="62">
+							<TR>
+								<TD WIDTH="108" HEIGHT="62"><A HREF="../index.html"><IMG SRC="../images/xplogo.gif" WIDTH="108" HEIGHT="62" ALIGN="BOTTOM" ALT="XP Home" BORDER="0"></A></TD>
+								<TH WIDTH="414" HEIGHT="62">
+									<H2>Coffee Maker Unit Test Framework
+								</TH>
+								<TD WIDTH="108" HEIGHT="62">&nbsp;</TD>
+							</TR>
+						</TABLE>
+
+</CENTER>
+					</TD>
+				</TR>
+				<TR>
+					<TH WIDTH="709">
+						<P>
+						<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="10" WIDTH="630">
+							<TR>
+								<TD WIDTH="300" VALIGN="TOP"><IMG SRC="../images/pixel.gif" WIDTH="45" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">The source code for the
+									very simple Java unit test framework can be downloaded as a<A HREF="ftp://ftp.mindspring.com/users/jdonwells/UnitTest.zip">
+									zip file.</A> Or you can just cut and paste from here.<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="45" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">The first part is the TestGUI class.
+									This</TD>
+								<TD WIDTH="300" VALIGN="TOP">class is the applet that runs the tests and reports the results. You will probably notice at this point that the
+									formatting is different from what you are used to seeing. This is an experiment.</TD>
+							</TR>
+							<TR>
+								<TD COLSPAN="2">
+<HR ALIGN="CENTER">
+<FONT SIZE="2" FACE="Courier New, Courier">package unittest.framework;<BR>
+									<BR>
+									import java.awt.*;<BR>
+									import java.applet.*;<BR>
+									<BR>
+									public class TestGUI extends Applet <BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{Label scoreLabel;<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">Button runTestsButton;<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">List listOfTests;<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">Test tests [];<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">public void init()<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{initializeTests();<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">setLayout(new BorderLayout());<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">add(&quot;North&quot;, scoreLabel());<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">add(&quot;Center&quot;,
+									listOfTests());<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">add(&quot;South&quot;, runButton());<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">scoreLabel.setBackground(Color.lightGray);}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">public void initializeTests()
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{String testSuiteName =
+									getParameter(&quot;TestSuite&quot;);<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">tests = testSuiteNamed(testSuiteName).tests;}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">private TestSuite testSuiteNamed(String
+									aClassName)<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{try <BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="60" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{return (TestSuite) Class.forName(aClassName).newInstance();}<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">catch (Exception exception)
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="60" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{return new TestSuite();};}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">void runTests() <BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{for (int each = 0; each
+									&lt; tests.length; each++)<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="60" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{runTest(each);<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="60" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">showResults();};}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">void runTest(int anIndex)<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{tests[anIndex].setUp();<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">tests[anIndex].run();<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">tests[anIndex].tearDown();}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">private void showResults()
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{for (int each = 0; each
+									&lt; tests.length; each++) <BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="60" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{listOfTests.replaceItem(tests[each].result,
+									each);}<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="60" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">showScore();}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">private void showScore()<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{int passed = numberPassed();<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">float total = (float) tests.length;<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">int score = (int)(passed
+									/ total * 100);<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">scoreLabel.setText(new Integer(score).toString()
+									+ &quot;%&quot;);<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">showPassFail(score);}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">private int numberPassed
+									()<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{int passed = 0;<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">for (int each = 0; each
+									&lt; tests.length; each++) <BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="60" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{if (tests[each].success)
+									passed++;}<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">return passed;}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">private void showPassFail
+									(int aScore)<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{scoreLabel.setBackground((aScore
+									== 100) ? Color.green : Color.red);}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">private Label scoreLabel()<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{return scoreLabel = new
+									Label(&quot;Not Run&quot;, Label.CENTER);}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">private List listOfTests
+									()<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{listOfTests = new List(tests.length,
+									false);<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">for (int each = 0; each
+									&lt; tests.length; each++)<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="60" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{listOfTests.addItem(tests[each].result);};<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">return listOfTests;}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">private Button runButton()
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{runTestsButton = new Button(&quot;Run
+									Tests&quot;);<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">return runTestsButton;}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">public boolean action(Event
+									anEvent, Object anObject)<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{if(wasRunTestsPressed(anEvent))
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="60" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{runTests();<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="60" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">return true;}<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">else <BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="60" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{return false;};}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">private boolean wasRunTestsPressed(Event
+									anEvent)<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{return anEvent.target ==
+									runTestsButton;};} 
+<HR ALIGN="CENTER">
+</FONT></TD>
+							</TR>
+							<TR>
+								<TD WIDTH="300"><IMG SRC="../images/pixel.gif" WIDTH="45" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">The next portion is the Test class.
+									This class will be the super class of any tests we will be creating.</TD>
+								<TD WIDTH="300">&nbsp;</TD>
+							</TR>
+							<TR>
+								<TD COLSPAN="2">
+<HR ALIGN="CENTER">
+<FONT SIZE="2" FACE="Courier New, Courier">package unittest.framework;<BR>
+									<BR>
+									/*<BR>
+									* This is the class to extend for each test you need to run.<BR>
+									* One new class for each test. JUnit allows multiple tests<BR>
+									* per test class and is becoming the standard. Use JUnit instead.<BR>
+									* setUp() is called before the test is run and can be used to<BR>
+									* initialize your test. runTest() is called to actually run<BR>
+									* your test. Override it and send the message should(boolean, String)<BR>
+									* to check if the test has passed or failed.<BR>
+									* tearDown() is called after your test is run and can be used <BR>
+									* to clean up. <BR>
+									*/<BR>
+									<BR>
+									public class Test <BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{public boolean success;<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">public String result;<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">public Test()<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{super();<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">this.initialize();}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">private void initialize()<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{this.testFailed(&quot;not
+									run&quot;);}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">public void setUp()<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">protected void runTest()throws
+									Exception <BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">public void tearDown()<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">protected void should (boolean
+									aTestPassed, String aMessage)<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{if (!aTestPassed) <BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="60" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{throw new TestFailedException(aMessage);};}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">public void run()<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{runAndCaptureAborts();}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">private void runAndCaptureAborts()
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{try <BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="60" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{runAndCaptureFailures();}<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">catch (Exception exception)
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="60" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{testFailed(&quot;Aborted
+									: &quot; + exception.getMessage());};}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">private void runAndCaptureFailures()throws
+									Exception <BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{try <BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="60" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{runAndAllowExceptions();}<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">catch (TestFailedException
+									exception) <BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="60" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{testFailed(&quot;Failed
+									: &quot; + exception.getMessage());};}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">private void runAndAllowExceptions()throws
+									TestFailedException, Exception <BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{runTest();<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">testPassed();}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">private void testPassed()<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{success = true;<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">result = message(&quot;Passed&quot;);}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">private void testFailed(String
+									aMessage)<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{success = false;<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">result = message(aMessage);}<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">private String message(String
+									aString)<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{return getClass().getName()
+									+ &quot; : &quot; + aString;};} 
+<HR ALIGN="CENTER">
+</FONT></TD>
+							</TR>
+							<TR>
+								<TD WIDTH="300"><IMG SRC="../images/pixel.gif" WIDTH="45" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">The third and last portion of the
+									framework is the TestSuite class. This simple class holds a set of tests together.</TD>
+								<TD WIDTH="300">&nbsp;</TD>
+							</TR>
+							<TR>
+								<TD COLSPAN="2">
+<HR ALIGN="CENTER">
+<FONT SIZE="2" FACE="Courier New, Courier">package unittest.framework;<BR>
+									<BR>
+									/*<BR>
+									* Extend this class to create sets of tests to be run together.<BR>
+									* Override the creation method and initialize the tests variable to <BR>
+									* contain an array of Test subclasses. One instance for each<BR>
+									* test that needs to be run. This superclass also provides a<BR>
+									* default empty suite of tests.<BR>
+									*/<BR>
+									<BR>
+									public class TestSuite<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{public Test tests [];<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">public TestSuite()<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{tests = new Test[0];};}
+									
+<HR ALIGN="CENTER">
+</FONT></TD>
+							</TR>
+							<TR>
+								<TD WIDTH="300"><IMG SRC="../images/pixel.gif" WIDTH="45" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">It helps to see some examples of
+									how to actually use this framework. Let's create a sample TestSuite with 3 tests. One each for pass, fail, and
+									abort results.</TD>
+								<TD WIDTH="300" VALIGN="TOP"><IMG SRC="../images/pixel.gif" WIDTH="45" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">The most instructional class is
+									presented last. The <FONT SIZE="2" FACE="Courier New, Courier">AbortTest</FONT> is more like a test we would create.
+									An expression followed by what we are testing is passed to the should method.<A HREF="utframe.html" onMouseOver="imageOn('next')"
+									onMouseOut="imageOff('next')"><IMG SRC="../images/xplinktn.gif" WIDTH="25" HEIGHT="12" ALIGN="BOTTOM" ALT=" " BORDER="0"
+									HSPACE="3" NAME="next"></A></TD>
+							</TR>
+							<TR>
+								<TD COLSPAN="2">
+<HR ALIGN="CENTER">
+<FONT SIZE="2" FACE="Courier New, Courier">package unittest.framework;<BR>
+									<BR>
+									public class FrameworkTests extends TestSuite<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{public FrameworkTests()<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{tests = new Test[3];<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">tests[0] = new unittest.framework.GoodTest();<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">tests[1] = new unittest.framework.FailTest();<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">tests[2] = new unittest.framework.AbortTest();};}<BR>
+									<BR>
+									public class GoodTest extends Test<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{protected void runTest()<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{should (true, &quot;This
+									test always succeeds&quot;);};}<BR>
+									<BR>
+									public class FailTest extends Test <BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{protected void runTest()
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{should(false, &quot;this
+									test always fails&quot;);};}<BR>
+									<BR>
+									public class AbortTest extends Test <BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{private int number[] =
+									{0,1,2,3};<BR>
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="20" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">protected void runTest()
+									<BR>
+									<IMG SRC="../images/pixel.gif" WIDTH="40" HEIGHT="4" ALIGN="BOTTOM" ALT=" " BORDER="0">{should(number[1] / number[0]
+									== 0, &quot;test divide by zero&quot;);};} 
+<HR ALIGN="CENTER">
+</FONT></TD>
+							</TR>
+						</TABLE>
+
+					</TH>
+				</TR>
+				<TR>
+					<TD WIDTH="709">
+						<P ALIGN="CENTER"><A HREF="../index.html">ExtremeProgramming.org home</A> | <A HREF="utframe.html" onMouseOver="imageOn('next')"
+						onMouseOut="imageOff('next')">Back to Unit Test Framework</A> | <script language="javascript"><!--
+  var text = "Email the webmaster";
+  var email = "question";
+  var emailDomain = "extremeprogramming";
+  var emailExten = "org";
+  document.write("<a href=" + "mail" + "to:" + email + "@" + emailDomain + "." + emailExten + ">" + text + "</a>");
+  //--></script></TD>
+				</TR>
+				<TR>
+					<TD WIDTH="709">
+						<P ALIGN="CENTER"><FONT SIZE="1">Copyright 1999 by Don Wells.</FONT>
+					</TD>
+				</TR>
+			</TABLE>
+
+</CENTER>
+		</TD>
+	</TR>
+</TABLE>
+
+
+</BODY>
+
+</HTML>

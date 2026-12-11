@@ -1,0 +1,161 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<html lang="en-us"><head>
+<meta http-equiv="Content-Type" content="text/html;CHARSET=iso-8859-1">
+<meta name="Author" content="Don Wells"><title>Extreme Programming Lessons Learned</title>
+
+</head>
+<body style="color: black; background-color: white;" alink="#cc0000" link="red" vlink="#990000">
+<script language="JavaScript"><!--
+function imageOn (name) {
+if (document.images) {
+document[name].src = xpOn.src}}
+function imageOff (name) {
+if(document.images) {
+document[name].src = xpOff.src}}
+function learnedOn () {
+if (document.images) {
+document.learn.src = learnOn.src}}
+function learnedOff () {
+if(document.images) {
+document.learn.src = learnOff.src}}
+if (document.images) {
+xpOff=new Image();
+xpOff.src="../images/xplinksm.gif"; xpOn= new Image();
+xpOn.src="../images/xplinkon.gif";
+learnOff= new Image();
+learnOff.src="../images/lessonsl.gif"; learnOn= new Image();
+learnOn.src="../images/lessonon.gif";}
+//--></script>
+<table bgcolor="white" border="0" cellpadding="0" cellspacing="0" height="100%" width="100%">
+<tbody>
+<tr>
+<td width="100%">
+<center>
+<table border="0" cellpadding="0" cellspacing="0" width="630">
+<tbody>
+<tr>
+<td width="630">
+<center>
+<table border="0" cellpadding="0" cellspacing="0" height="62" width="630">
+<tbody>
+<tr>
+<td height="62" width="108"><a href="http://www.extremeprogramming.org"><img style="border: 0px solid ; width: 108px; height: 62px;" src="../images/xplogo.gif" alt="XP Home"></a></td>
+<th height="62" width="414">
+<h2>XP and Databases </h2>
+</th>
+<td height="62" width="108">
+<p align="center"><a href="../lessons.html" onmouseover="learnedOn();imageOn('next')" onmouseout="learnedOff();imageOff('next')"><img src="../images/lessonsl.gif" alt="Lessons Learned" name="learn" align="bottom" border="0" height="61" width="99"></a> </p>
+</td>
+</tr>
+</tbody>
+</table>
+</center>
+</td>
+</tr>
+<tr>
+<th width="630">
+<table style="width: 630px;" border="0" cellpadding="0" cellspacing="10">
+<tbody>
+<tr>
+<td style="width: 300px; vertical-align: top; text-align: justify;"><img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">At the VCAPS
+project we found ourselves faced with the problem of XP and a large
+database. Our database was Object Oriented, but a relational database
+could be handled the same way. Remember that if you implement user
+stories customer value first your database tables and normalization
+will become stable faster.<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">The
+key point is taking the advice of Kent Beck, act as if the database is
+easy to change. Relational databases were created to be flexible, so
+flex them. Kent also advises that when something is very difficult try
+doing it more often not less. That way you get good at doing it and it
+won't be hard any longer. Get into the habit of migrating your database
+often, you will make less mistakes not more.<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">The
+VCAPS solution was to have a gold, a silver, and many bronze database
+versions. The gold is the one that resembles the production database.
+The silver is a migrated gold database. Each developer has a bronze
+database migrated from the silver. <br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">A
+bronze database becomes silver when the developer's code is released. A
+silver database becomes gold when the production database is migrated. <br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">It
+is important that everyone can easily get a copy of the gold or silver
+data base to use as a bronze quickly and that we keep track of
+migration paths. Setting up scripts to copy databases as files is very
+useful. You need one to make a copy of a bronze database promoting it
+to silver, and one to restore the current silver to the local host,
+which ever computer you are at.<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">Each
+database has the same set of test user ids and passwords. Developers
+and database connections can use the same user ids on any of the
+databases. <br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">Each
+development pair will release newly developed code into the source code
+safe, promote their bronze database to silver, and add a migration
+script to a list. How you manage the list of migrations will depend on
+your data base software and how you access it. This list of scripts can
+then be executed in sequence to migrate the production database when
+the new<img style="border: 0px solid ; width: 45px; height: 1px;" src="../images/pixel.gif" alt=""></td>
+<td style="width: 300px; vertical-align: top; text-align: justify;">version
+is released to production. Independence from the application code is
+important since it can change causing the migration script fail. Use an
+<a href="../rules/dedicated.html">integration
+station</a> to control the sequence of changes.<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">At
+any moment in time the new silver database and the currently released
+code version are exactly in sync. This is important and requires
+discipline to maintain.<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">At
+any moment in time the gold database and the production release match
+up for production support. At any moment it time the data base
+migration scripts and the most current development release match up
+ready to be released.<br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">Developers
+can integrate often because it is easy to copy the silver database and
+check out the current released code at the same time. The unit tests
+will run at 100%. Developers then add their own changes, perform any
+database migration, and integrate until the unit tests are running at
+100% again. This method is very fast and only takes a couple minutes. <br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">To
+support testing we had a script to create a new gold database with a
+predefined set of test data. Some data will be created by tests, but
+providing an example in the database helps developers create reliable
+migration scripts. We found it useful to create a new gold and migrate
+it to silver once a week to avoid the inevitable data corruption and to
+assure ourselves that our migration scripts were correct. <br>
+<img src="../images/pixel.gif" alt=" " align="bottom" border="0" height="4" width="45">We
+did have an occasional problem with migration. We didn't do as good a
+job of keeping track of changes as we should have. What we ended up
+doing near the end was to formulate our migrations as executable
+methods on a DB maintenance object. This makes the production migration
+more reliable and a non-event. <a href="../lessons.html" onmouseover="learnedOn();imageOn('next')" onmouseout="learnedOff();imageOff('next')"><img style="border: 0px solid ; width: 29px; height: 14px;" src="../images/xplinksm.gif" alt="Lessons learned" name="next"></a><br>
+<br>
+<a href="http://c2.com/cgi/wiki?ExtremeProgrammingChallengeThirteen"><img style="border: 0px solid ; width: 90px; height: 40px;" alt="Wiki Wiki" src="../images/wikiwiki.gif" hspace="30"></a><a href="http://c2.com/cgi/wiki?ExtremeProgrammingChallengeThirteenPointFive"><img style="border: 0px solid ; width: 90px; height: 40px;" alt="Wiki Wiki" src="../images/wikiwiki.gif" hspace="30"></a></td>
+</tr>
+</tbody>
+</table>
+</th>
+</tr>
+<tr>
+<td width="700">
+<p align="center"><a href="http://www.extremeprogramming.org">ExtremeProgramming.org
+home</a> | <a href="../lessons.html" onmouseover="learnedOn();imageOn('next')" onmouseout="learnedOff();imageOff('next')">XP
+Lessons Learned</a> | <a href="../donwells.html">About
+the Author</a>
+</p>
+</td>
+</tr>
+<tr>
+<td width="700">
+<p align="center"><font size="1">Copyright
+1998, 1999, 2001 Don Wells all rights reserved.</font> </p>
+</td>
+</tr>
+</tbody>
+</table>
+</center>
+</td>
+</tr>
+</tbody>
+</table>
+</body></html>

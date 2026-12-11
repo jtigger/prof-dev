@@ -1,0 +1,95 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+
+<HTML>
+
+<HEAD>
+	<META HTTP-EQUIV="Content-Type" CONTENT="text/html;CHARSET=iso-8859-1">
+<META NAME="VPSiteProject" CONTENT="file:///D|/Web%20Sites/ExtremeProgramming/Project.vpp">
+
+	<META NAME="Author" Content="Don Wells">
+	<TITLE>XP and the Mark IV Coffee Maker</TITLE>
+</HEAD>
+
+<BODY TEXT="black" BGCOLOR="white" LINK="red" ALINK="#CC0000" VLINK="#990000">
+
+<P><SCRIPT LANGUAGE="JavaScript"><!--
+function imageOn (name) {
+	if (document.images) {
+		document[name].src = xpOn.src}}
+function imageOff (name) {
+	if(document.images) {
+		document[name].src = xpOff.src}}
+if (document.images) {
+	xpOff=new Image();
+	xpOff.src="../images/xplinktn.gif"; 
+	xpOn= new Image();
+	xpOn.src="../images/xpontiny.gif";}
+//--></SCRIPT>
+
+<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0" WIDTH="100%" HEIGHT="100%" BGCOLOR="white">
+	<TR>
+		<TD WIDTH="100%" VALIGN="MIDDLE">
+			<CENTER>
+			<P>
+			<TABLE BORDER="0" WIDTH="709">
+				<TR>
+					<TD WIDTH="709">
+						<CENTER>
+						<P>
+						<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0" WIDTH="630" HEIGHT="62">
+							<TR>
+								<TD WIDTH="108" HEIGHT="62"><A HREF="../index.html"><IMG SRC="../images/xplogo.gif" WIDTH="108" HEIGHT="62" ALIGN="BOTTOM" ALT="XP Home" BORDER="0"></A></TD>
+								<TH WIDTH="414" HEIGHT="62">
+									<H2>Debounce a Switch
+								</TH>
+								<TD WIDTH="108" HEIGHT="62">&nbsp;</TD>
+							</TR>
+						</TABLE>
+
+</CENTER>
+					</TD>
+				</TR>
+				<TR>
+					<TH WIDTH="709">
+						<P>
+						<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="10" WIDTH="630">
+							<TR>
+								<TD WIDTH="300" VALIGN="TOP"><IMG SRC="../images/pixel.gif" WIDTH="45" HEIGHT="4" ALIGN="BOTTOM" BORDER="0">The problem with hardware is it
+									doesn't behave nicely. In the case of switches they don't just turn off and on. They bounce. When you push a button
+									it will go on, then off, then on, then off, before it goes on and stays on. The common way to deal with this is
+									to read a switch's input</TD>
+								<TD WIDTH="300" VALIGN="TOP">and if it has changed state you must ignore it for a fraction of a second. Just long enough for it to stop bouncing.
+									Then you may reliably read it as input again.<A HREF="hardwaredesign.html" onMouseOver="imageOn('next')" onMouseOut="imageOff('next')"><IMG
+									SRC="../images/xplinktn.gif" WIDTH="25" HEIGHT="12" ALIGN="BOTTOM" ALT=" " BORDER="0" HSPACE="2" NAME="next"></A></TD>
+							</TR>
+						</TABLE>
+
+					</TH>
+				</TR>
+				<TR>
+					<TD WIDTH="709">
+						<P ALIGN="CENTER"><A HREF="../index.html">ExtremeProgramming.org home</A> | <A HREF="hardwaredesign.html" onMouseOver="imageOn('next')"
+						onMouseOut="imageOff('next')">Back to Hardware Design</A> | <script language="javascript"><!--
+  var text = "Email the webmaster";
+  var email = "question";
+  var emailDomain = "extremeprogramming";
+  var emailExten = "org";
+  document.write("<a href=" + "mail" + "to:" + email + "@" + emailDomain + "." + emailExten + ">" + text + "</a>");
+  //--></script></TD>
+				</TR>
+				<TR>
+					<TD WIDTH="709">
+						<P ALIGN="CENTER"><FONT SIZE="1">Copyright 1999 by Don Wells.</FONT>
+					</TD>
+				</TR>
+			</TABLE>
+
+</CENTER>
+		</TD>
+	</TR>
+</TABLE>
+
+
+</BODY>
+
+</HTML>
